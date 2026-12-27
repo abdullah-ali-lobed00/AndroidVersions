@@ -1,0 +1,17 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:orientation="vertical"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingLeft="@dimen/margin_side"
+        android:paddingRight="@dimen/margin_side" android:paddingTop="16dp" android:paddingBottom="12dp"
+        android:background="#103D37" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="@string/app_name" android:textSize="23sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+        <Button android:id="@+id/sort" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:textColor="#103D37" android:backgroundTint="#A8EBC8"/>
+    </LinearLayout>
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/list"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:clipToPadding="false" android:paddingTop="10dp" android:paddingBottom="10dp"
+        android:paddingLeft="@dimen/margin_side" android:paddingRight="@dimen/margin_side"/>
+</LinearLayout>

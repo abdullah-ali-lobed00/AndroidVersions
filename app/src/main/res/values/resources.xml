@@ -1,0 +1,16 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F4F6F5</item>
+        <item name="android:colorAccent">#116356</item>
+        <item name="android:statusBarColor">#103D37</item>
+    </style>
+    <string name="app_name">Android Versions</string>
+    <string name="number">Android %1$s</string>
+    <string name="selected">You selected: %1$s (%2$s)</string>
+    <string name="sort_name">Sort A–Z</string>
+    <string name="sort_version">Newest first</string>
+    <string name="original">Oldest first</string>
+    <color name="even">#FFFFFF</color>
+    <color name="odd">#DFF3EA</color>
+    <dimen name="margin_side">16dp</dimen>
+</resources>

@@ -1,0 +1,21 @@
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_margin="5dp" app:cardCornerRadius="16dp" app:cardElevation="2dp"
+    android:focusable="true" android:foreground="?android:attr/selectableItemBackground">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="14dp">
+        <ImageView android:id="@+id/logo" android:layout_width="58dp" android:layout_height="58dp"
+            android:importantForAccessibility="no" app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" app:layout_constraintBottom_toBottomOf="parent"/>
+        <TextView android:id="@+id/name" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:textStyle="bold" android:textSize="18sp" android:textColor="#103D37"
+            android:layout_marginStart="16dp" app:layout_constraintStart_toEndOf="@id/logo"
+            app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/number" app:layout_constraintVertical_chainStyle="packed"/>
+        <TextView android:id="@+id/number" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:textSize="14sp" android:textColor="#425E59" android:layout_marginTop="3dp"
+            app:layout_constraintStart_toStartOf="@id/name" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/name" app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>
