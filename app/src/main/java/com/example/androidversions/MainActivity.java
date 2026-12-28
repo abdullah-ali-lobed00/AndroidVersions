@@ -11,8 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 public class MainActivity extends Activity {
-    private int order;
-    private final int[] actions = {R.string.sort_version, R.string.sort_name, R.string.original};
+    private boolean newestFirst;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -31,24 +30,25 @@ public class MainActivity extends Activity {
             }
             return insets;
         });
-        if (state != null) order = state.getInt("order");
+        if (state != null) newestFirst = state.getBoolean("newestFirst");
         RecyclerView list = findViewById(R.id.list);
         list.setLayoutManager(new LinearLayoutManager(this));
-        VersionAdapter adapter = new VersionAdapter(Catalog.versions(order));
+        VersionAdapter adapter = new VersionAdapter(Catalog.versions(newestFirst));
         list.setAdapter(adapter);
         Button sort = findViewById(R.id.sort);
-        sort.setText(actions[order]);
+        sort.setText(newestFirst ? R.string.original : R.string.sort_version);
         sort.setOnClickListener(v -> {
-            order = (order + 1) % actions.length;
-            adapter.update(Catalog.versions(order));
+            newestFirst = !newestFirst;
+            list.stopScroll();
+            adapter.update(Catalog.versions(newestFirst));
             list.scrollToPosition(0);
-            sort.setText(actions[order]);
+            sort.setText(newestFirst ? R.string.original : R.string.sort_version);
         });
     }
 
     @Override
     protected void onSaveInstanceState(Bundle state) {
-        state.putInt("order", order);
+        state.putBoolean("newestFirst", newestFirst);
         super.onSaveInstanceState(state);
     }
 }

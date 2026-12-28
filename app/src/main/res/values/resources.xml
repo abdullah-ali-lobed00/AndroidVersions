@@ -7,7 +7,6 @@
     <string name="app_name">Android Versions</string>
     <string name="number">Android %1$s</string>
     <string name="selected">You selected: %1$s (%2$s)</string>
-    <string name="sort_name">Sort A–Z</string>
     <string name="sort_version">Newest first</string>
     <string name="original">Oldest first</string>
     <color name="even">#FFFFFF</color>

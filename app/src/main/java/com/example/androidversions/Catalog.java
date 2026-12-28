@@ -1,10 +1,9 @@
 package com.example.androidversions;
 
-import java.text.Collator;
 import java.util.*;
 
 final class Catalog {
-    static List<AndroidVersion> versions(int order) {
+    static List<AndroidVersion> versions(boolean newestFirst) {
         List<AndroidVersion> items = Arrays.asList(
             new AndroidVersion(R.drawable.donut, "Donut", "1.6"),
             new AndroidVersion(R.drawable.eclair, "Éclair", "2.0 – 2.1"),
@@ -20,13 +19,7 @@ final class Catalog {
             new AndroidVersion(R.drawable.oreo, "Oreo", "8.0 – 8.1")
         );
         // The source list is already chronological.
-        if (order == 1) {
-            Collections.reverse(items);
-        } else if (order == 2) {
-            Collator names = Collator.getInstance(Locale.ENGLISH);
-            names.setStrength(Collator.PRIMARY);
-            items.sort((a, b) -> names.compare(a.codeName, b.codeName));
-        }
+        if (newestFirst) Collections.reverse(items);
         return items;
     }
 }

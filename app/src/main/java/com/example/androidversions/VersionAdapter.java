@@ -1,5 +1,6 @@
 package com.example.androidversions;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -37,8 +38,16 @@ class VersionAdapter extends RecyclerView.Adapter<VersionAdapter.Holder> {
         holder.name.setText(item.codeName);
         holder.number.setText(context.getString(R.string.number, item.version));
         holder.card.setCardBackgroundColor(context.getColor(position % 2 == 0 ? R.color.even : R.color.odd));
-        holder.card.setOnClickListener(v -> Toast.makeText(context,
-                context.getString(R.string.selected, item.codeName, item.version), Toast.LENGTH_SHORT).show());
+        holder.card.setOnClickListener(v -> {
+            Toast.makeText(context, context.getString(R.string.selected, item.codeName, item.version),
+                    Toast.LENGTH_SHORT).show();
+            new AlertDialog.Builder(context)
+                    .setIcon(item.imageResId)
+                    .setTitle(item.codeName)
+                    .setMessage(context.getString(R.string.number, item.version))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        });
     }
 
     @Override

@@ -2,9 +2,9 @@
 
 Mobile App Development 1 • Assignment 2
 
-A Java app for browsing 12 Android releases from Donut to Oreo. Each card shows a local dessert illustration, the code name and the version range. Tap a card to see a Toast with the selected release.
+A Java app for browsing 12 Android releases from Donut to Oreo. Each card shows a local dessert illustration, the code name and the version range. Tap a card to see a Toast and a dialog with the selected release. Press OK to close the dialog.
 
-The list starts with the oldest version. Tap **Newest first** to reverse it, **Sort A–Z** to order by name and **Oldest first** to restore the timeline. The alphabetical and oldest-first lists happen to match for these releases.
+The list starts with Donut. Tap **Newest first** to put Oreo at the top, then **Oldest first** to restore Donut. The button shows the next action. Each tap returns the list to the top.
 
 ## Run
 
