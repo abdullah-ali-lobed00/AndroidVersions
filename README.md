@@ -8,7 +8,7 @@ The list starts with Donut. Tap **Newest first** to put Oreo at the top, then **
 
 ## Run
 
-Extract the archive, open the directory containing settings.gradle in Android Studio, and sync Gradle with JDK 17 and Android SDK 35. Run the app on Android 7.0 (API 24) or later. The first sync requires an internet connection.
+Extract AndroidVersions.zip into a new folder. Open the folder containing settings.gradle in Android Studio. Use the Gradle wrapper (9.1.0) and a JDK such as 21 or 25. Install Android SDK Platform 35 and Build Tools 36.0.0 if prompted. The first sync requires internet access. Select an Android 7.0 (API 24) or later device and click Run.
 
 ## Implementation
 

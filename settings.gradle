@@ -7,3 +7,17 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'AndroidVersions'
 include ':app'
+
+// A fresh Windows checkout may not yet have an SDK path from Android Studio.
+def localConfig = file('local.properties')
+def appData = System.getenv('LOCALAPPDATA')
+if (!localConfig.exists() && appData && !System.getenv('ANDROID_HOME') && !System.getenv('ANDROID_SDK_ROOT')) {
+    def sdk = new File(appData, 'Android/Sdk')
+    if (new File(sdk, 'platforms').isDirectory()) {
+        def paths = new Properties()
+        paths.setProperty('sdk.dir', sdk.absolutePath)
+        if (localConfig.createNewFile()) {
+            localConfig.withOutputStream { paths.store(it, 'Local Android SDK') }
+        }
+    }
+}
